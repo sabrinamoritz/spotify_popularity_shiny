@@ -18,11 +18,11 @@ spotify_songs <- read.csv("data/spotify_songs.csv")
 ui <- fluidPage(
 
     # Application title
-    titlePanel("Most Popular Genre of Music"),
+    titlePanel("Spotify Popularity"),
     
     # App description / where the data came from
     h3("About My App"),
-    p("My app uses Spotify song data from 2020 to see what music genres were most popular and what the most popular songs have in common."),
+    p("My app uses Spotify song data from 2020 to see what music genres were most popular and to see if popular songs sound different than songs that aren't popular."),
     p("Data: ",
       a("TidyTuesday Spotify Songs", 
         href = "https://github.com/rfordatascience/tidytuesday/tree/main/data/2020/2020-01-21")), 
@@ -94,7 +94,7 @@ output$popHist <- renderPlot({
 
 #I modeled this plot off of the homework from module 4
 
-# Plot 3: What do popular songs have in common?
+# Plot 3: Do popular songs sound different than songs that aren't popular?
 
 output$featurePlot <- renderPlot({
   spotify_songs$popular <- ifelse(spotify_songs$track_popularity >= 70,
